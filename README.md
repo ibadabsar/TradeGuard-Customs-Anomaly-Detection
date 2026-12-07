@@ -38,32 +38,12 @@ Precision is correct alerts / all alerts; recall is recovered injected anomalies
 - Model performance: tuned pre-assessment precision, recall, F1, average precision, ROC-AUC and confusion counts.
 - Upload & score: declared-data Excel template, validation, scoring and export. USD and KG/PCS only; unique IDs and dates later than the saved history. `anomaly_test.xlsx` contains a sample and synthetic expected labels.
 
-## Run in Windows PowerShell
-```powershell
-py -3.12 -m venv .venv
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m pytest -q
-python -m streamlit run dashboard/app.py
-```
-Saved models are included. To regenerate data, notebooks and models, run `python main.py` first. Rebuilding overwrites results and can change the selected configuration because the random sampling sequence now contains only pre-assessment trials. Executed notebook outputs are saved separately. Only load trusted joblib/pickle files.
-
-## Team contributions
-
-| Member | Roll number | Responsibility |
-|---|---|---|
-| Mashal | 26K-8010 | Synthetic data generation, cleaning, preprocessing and EDA |
-| Ibad Absar (lead) | 26K-8013 | Isolation Forest, tuning, evaluation, integration and repository documentation |
-| Laiba | 26K-8006 | Local Outlier Factor, tuning, evaluation and dashboard |
 
 ## Repository and submission
 `data/` contains source, labels, reference and processed data; `notebooks/` contains the analytical workflow; `src/` and `dashboard/` contain Python modules; `results/` contains tuned models, trials and predictions; `tests/` contains automated checks. This README is the project report. Each team member must submit a separate contribution document named by their roll number, describing their actual contribution, learning, challenges and the final GitHub link. Individual documents are submitted separately; verify personal claims before submission.
 
 The team lead maintains the repository linked above. See [UPLOAD_TO_GITHUB.md](UPLOAD_TO_GITHUB.md) for publishing instructions. Individual contribution documents are submitted separately and are not part of this repository package. Only synthetic data is included.
 
-## Limitations and future work
-Synthetic injection rules may create easy shortcuts; the 30% anomaly prevalence inflates precision relative to rare-anomaly settings. Validate on a separate low-prevalence test set, check leakage and cohort selection, and seek authorized real-world outcomes before operational use. Collectorate assignment is synthetic and is not evidence about real collectorates. The dashboard chart functions and upload scoring were smoke-tested, but Streamlit browser runtime and a complete notebook rebuild were not verified in the V6 environment.
 
 ## References
 - Liu, Ting & Zhou (2008), Isolation Forest: https://doi.org/10.1109/ICDM.2008.17
