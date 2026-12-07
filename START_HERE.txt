@@ -1,0 +1,10 @@
+TradeGuard V6
+Extract the folder, open it in VS Code.
+py -3.12 -m venv .venv
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m streamlit run dashboard/app.py
+Pretrained synthetic models are included. No need to run main.py unless rebuilding.
+Upload anomaly_test.xlsx and download all scored rows. Risk percentile is not a probability.
+Fine tuning uses labels for feature selection and normal-only LOF; results are synthetic, not real-world validation.

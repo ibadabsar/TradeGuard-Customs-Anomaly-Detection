@@ -1,0 +1,5 @@
+COLUMNS = ['tracking_id', 'GD_NO_Complete', 'ImporterNTN', 'GD_Type', 'Port_Of_Shipment', 'Port Descreption - Last port of Call', 'GD_Date', 'Collectorate_Name', 'TransportNature', 'Terminal_Name', 'ImporterName', 'Importer_Address', 'ExporterName', 'Exporter_Address', 'User_Master_Info_NTN', 'AgentNTN', 'Agent_Challan_No', 'AgentName', 'Assessed_Country_Name', 'Declared_Country_Name', 'Assessed_Currency_Abbreviation', 'Declared_Currency_Abbreviation', 'Assessed_Ref_HS_Code', 'Declared_Ref_HS_Code', 'Assessed_UOM', 'Declared_UOM', 'HS_Code_Tariff_Description', 'Declared_HS_Code', 'Final HSCode', 'Declared_Unit_Price', 'Final_Unit_Price', 'Declared_quantity', 'Final Quantity', 'Declared Description', 'Final DESCRIPTION', 'Total_Value', 'Declared_Value', 'Additional_Value', 'Total_Tax', 'Declared_Tax', 'Additional_Tax']
+SEED=42
+
+# Source schema retained for reproducibility; only these fields are required for scoring.
+PRE_COLUMNS = [c for c in COLUMNS if not c.lower().startswith(('assessed','final','total_','additional_'))]
