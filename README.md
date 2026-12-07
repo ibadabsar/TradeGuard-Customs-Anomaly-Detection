@@ -31,19 +31,6 @@ Current evaluation cohort: 4,430 injected anomalies / 14,911 declarations (29.71
 <!-- RESULTS_END -->
 Precision is correct alerts / all alerts; recall is recovered injected anomalies / all injected anomalies. F1 is their harmonic mean. Average precision summarizes precision-recall ranking; ROC-AUC measures ranking across classes. The supplied test cohort has 4,430 injected anomalies among 14,911 declarations (29.71%). This is not comparable to the earlier 2% scenario without a controlled experiment. The 70:30 ratio is a synthetic experiment setting, not an estimate of customs fraud prevalence. LOF has higher F1 and fewer false positives on this cohort; Isolation Forest has higher average precision. Scores and percentiles are not fraud probabilities.
 
-## Dashboard
-- Overview: held-out declaration counts, review rate and monthly trends.
-- Investigate declarations: ranked alerts, diagnostic indicators and Excel export.
-- Trade patterns: exactly three interactive Plotly charts. PCT price vs quantity with comparable currency/UOM and training median/IQR; trader value over time with training median/IQR and hover details for quantity, value deviation and new ports; collectorate flag rates in earlier vs recent held-out periods, with counts and minimum 30 records per period. The collectorate chart describes model flags, not collectorate misconduct. Training benchmark bands are descriptive, not decision thresholds.
-- Model performance: tuned pre-assessment precision, recall, F1, average precision, ROC-AUC and confusion counts.
-- Upload & score: declared-data Excel template, validation, scoring and export. USD and KG/PCS only; unique IDs and dates later than the saved history. `anomaly_test.xlsx` contains a sample and synthetic expected labels.
-
-
-## Repository and submission
-`data/` contains source, labels, reference and processed data; `notebooks/` contains the analytical workflow; `src/` and `dashboard/` contain Python modules; `results/` contains tuned models, trials and predictions; `tests/` contains automated checks. This README is the project report. Each team member must submit a separate contribution document named by their roll number, describing their actual contribution, learning, challenges and the final GitHub link. Individual documents are submitted separately; verify personal claims before submission.
-
-The team lead maintains the repository linked above. See [UPLOAD_TO_GITHUB.md](UPLOAD_TO_GITHUB.md) for publishing instructions. Individual contribution documents are submitted separately and are not part of this repository package. Only synthetic data is included.
-
 
 ## References
 - Liu, Ting & Zhou (2008), Isolation Forest: https://doi.org/10.1109/ICDM.2008.17
